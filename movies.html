@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Movies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cfz-header-81">
+        <div class="cfz-brand-42">CineFlix</div>
+        <nav class="cfz-links-73">
+            <a href="homemovies.html">Home</a>
+            <a href="movies.html" class="cfz-current-19">Movies</a>
+            <a href="download.html">Download</a>
+        </nav>
+        <div class="search">
+        <input type="text" id="searchBar" placeholder="Search movies...">
+        <a href="subcribtion.html" class="watch-btn">Subcribe</a>
+
+    </div>
+    </header>
+
+    <section class="cfz-filters-24">
+        <div>
+            <label for="genreFilter">Genre</label>
+            <select id="genreFilter">
+                <option value="all">All Genres</option>
+                <option value="action">Action</option>
+                <option value="sci-fi">Sci-Fi</option>
+                <option value="romance">Romance</option>
+                <option value="comedy">Comedy</option>
+            </select>
+        </div>
+        <div>
+            <label for="yearFilter">Year</label>
+            <select id="yearFilter">
+                <option value="all">Any Year</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+            </select>
+        </div>
+        <span class="cfz-chip-31" id="genreChip">All Genres</span>
+        <span class="cfz-chip-31" id="yearChip">Any Year</span>
+        <button class="cfz-clear-66" id="clearFilters" type="button">Clear All</button>
+    </section>
+
+<a href="download.html" class="watch-btn">Download</a>
+
+    <h2 class="cfz-heading-90">Movies</h2>
+    <main class="cfz-movie-grid-15" id="movieGrid"></main>
+    <p class="cfz-empty-08" id="noResults">No matching movies found.</p>
+
+
+    <script>
+        
+        let movies = [
+            {title:"The Midnight Sky", genre:"Sci-Fi", year:"2023", description:"A lone scientist in the Arctic races to stop a global catastrophe.", poster:"f11.jpg"},
+            {title:"Ronin's Legacy", genre:"Sci-Fi", year:"2023", description:"A disgraced samurai seeks redemption in a cyberpunk future.", poster:"f12.jpg"},
+            {title:"Cosmic Odyssey", genre:"Sci-Fi", year:"2022", description:"Astronauts travel beyond the solar system in search of a new home.", poster:"f13.jpg"},
+            {title:"Love at First Sight", genre:"Romance", year:"2023", description:"Two strangers connect on a flight to London and try to find each other again.", poster:"f14.jpg"},
+            {title:"John Wick: Chapter 4", genre:"Action", year:"2023", description:"John Wick uncovers a path to defeating The High Table across the globe.", poster:"f15.jpg"},
+            {title:"The Gray Man", genre:"Action", year:"2022", description:"A top CIA operative uncovers dark agency secrets and is hunted worldwide.", poster:"f16.jpg"},
+            {title:"Purple Hearts", genre:"Romance", year:"2022", description:"An aspiring musician and a Marine agree to marry for benefits, then fall in love.", poster:"f17.jpg"},
+            {title:"Murder Mystery 2", genre:"Comedy", year:"2023", description:"Full-time detectives Nick and Audrey land at the center of an international abduction.", poster:"f18.jpg"},
+            {title:"The Lost City", genre:"Comedy", year:"2022", description:"A reclusive romance novelist is swept into a jungle adventure on her book tour.", poster:"f19.jpg"},
+            {title:"Extraction 2", genre:"Action", year:"2023", description:"Tyler Rake embarks on another dangerous rescue mission.", poster:"f20.jpg"},
+            {title:"Your Place or Mine", genre:"Romance", year:"2023", description:"Two long-distance best friends swap homes for a week.", poster:"f21.jpg"},
+            {title:"The Man from Toronto", genre:"Comedy", year:"2022", description:"A case of mistaken identity joins an entrepreneur with an assassin.", poster:"f22.jpg"},
+            {title:"Fast X", genre:"Action", year:"2023", description:"Dom Toretto and his crew face a dangerous new threat from the past.", poster:"f23.jpg"},
+            {title:"Dune: Part Two", genre:"Sci-Fi", year:"2024", description:"Paul Atreides unites with Chani and the Fremen on Arrakis.", poster:"f24.jpg"},
+            {title:"Anyone But You", genre:"Romance", year:"2023", description:"Two former rivals pretend to be a couple at a destination wedding.", poster:"f25.jpg"},
+            {title:"Barbie", genre:"Comedy", year:"2023", description:"Barbie leaves Barbie Land for the real world to discover who she is.", poster:"f26.jpg"},
+            {title:"Top Gun: Maverick", genre:"Action", year:"2022", description:"Pete Mitchell trains a new squad of pilots for a high-stakes mission.", poster:"f27.jpg"},
+            {title:"Avatar: The Way of Water", genre:"Sci-Fi", year:"2022", description:"Jake Sully and Neytiri protect their family across Pandora's oceans.", poster:"f28.jpg"},
+            {title:"Red, White & Royal Blue", genre:"Romance", year:"2023", description:"The First Son and a British prince turn a public feud into romance.", poster:"f29.jpg"},
+            {title:"Glass Onion", genre:"Comedy", year:"2022", description:"Detective Benoit Blanc investigates a murder mystery on a private island.", poster:"f30.jpg"},
+            {title:"Mission: Impossible - Dead Reckoning", genre:"Action", year:"2023", description:"Ethan Hunt faces a dangerous mission involving a powerful new threat.", poster:"f31.jpg"}
+        ];
+
+        let movieGrid = document.getElementById("movieGrid");
+
+
+        function showMovies() {
+            let search = document.getElementById("searchBar").value.toLowerCase();
+            let genre = document.getElementById("genreFilter").value;
+            let year = document.getElementById("yearFilter").value;
+            let count = 0;
+            movieGrid.innerHTML = "";
+
+            for (var x = 0; x < movies.length; x++) {
+                var movie = movies[x];
+                var matchesSearch = movie.title.toLowerCase().includes(search);
+                var matchesGenre = genre === "all" || movie.genre.toLowerCase() === genre;
+                var matchesYear = year === "all" || movie.year === year;
+
+                if (matchesSearch && matchesGenre && matchesYear) {
+                    var poster = movie.poster
+                        ? `<img src="${movie.poster}" alt="${movie.title} poster">`
+                        : `<div class="cfz-poster-text-28">${movie.title}</div>`;
+
+                    var card = document.createElement("article");
+                    card.className = "cfz-card-37";
+                    card.innerHTML = `
+                        <div class="cfz-poster-60">${poster}</div>
+                        <div class="cfz-details-11">
+                            <h3>${movie.title}</h3>
+                            <div class="cfz-tags-84"><span>${movie.genre}</span><span>${movie.year}</span></div>
+                            <p>${movie.description}</p>
+                            <a class="cfz-play-25" href="https://www.youtube.com/results?search_query=${encodeURIComponent(movie.title + ' full movie')}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                        </div>`;
+                    movieGrid.appendChild(card);
+                    count++;
+                }
+            }
+
+            document.getElementById("noResults").style.display = count === 0 ? "block" : "none";
+            document.getElementById("genreChip").textContent = genre === "all" ? "All Genres" : genre;
+            document.getElementById("yearChip").textContent = year === "all" ? "Any Year" : year;
+        }
+
+
+        document.getElementById("searchBar").addEventListener("input", showMovies);
+        document.getElementById("genreFilter").addEventListener("change", showMovies);
+        document.getElementById("yearFilter").addEventListener("change", showMovies);
+        document.getElementById("clearFilters").addEventListener("click", function () {
+            document.getElementById("searchBar").value = "";
+            document.getElementById("genreFilter").value = "all";
+            document.getElementById("yearFilter").value = "all";
+            showMovies();
+        });
+
+        showMovies();
+    </script>
+</body>
+  <footer>
+        &copy; 2026 CINEMAXX. All Rights Reserved.
+    </footer>
+</html>

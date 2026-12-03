@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFlix Subscription</title>
+    <link rel="stylesheet" href="style.css">
+    <style> 
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+main {
+    width: 90%;
+    max-width: 750px;
+    margin: 30px auto;
+     background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.9)
+                ),
+                url("f15.jpg");
+
+            background-size: cover;
+            background-position: center;
+    padding: 25px;
+    border: 1px solid red;
+    border-radius: 8px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    color: silver;
+}
+
+.plans {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.plan {
+    flex: 1;
+    background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.9)
+                ),
+                url("f4.jpeg");
+    padding: 15px;
+    text-align: center;
+    border: 1px solid gray;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.plan:has(input:checked) {
+    border: 2px solid red;
+}
+
+.plan h3 {
+    color: red;
+}
+
+.plan h2 {
+    font-size: 22px;
+}
+
+.plan small {
+    font-size: 11px;
+    color: silver;
+}
+
+.plan p {
+    font-size: 13px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    background-color: black;
+    color: white;
+    border: 1px solid red;
+    border-radius: 5px;
+}
+
+.plan input {
+    width: auto;
+}
+
+#cardDetails {
+    display: none;
+    margin-top: 20px;
+}
+
+.card-row {
+    display: flex;
+    gap: 15px;
+}
+
+.card-row div {
+    flex: 1;
+}
+
+.warning {
+    background-color: crimson;
+    color: black;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+#message {
+    text-align: center;
+    color: lightgreen;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .plans {
+        flex-direction: column;
+    }
+
+    .card-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <main>
+        <h2>Choose Your Plan</h2>
+        <p class="intro">Select a plan to enjoy watching movies.</p>
+
+        <form id="subscriptionForm">
+
+            <div class="plans">
+
+                <label class="plan">
+                    <input type="radio" name="plan" value="Basic - M50" required>
+                    <h3>Basic</h3>
+                    <h2>M50 <small>/ month</small></h2>
+                    <p>1 Device</p>
+                    <p>Movie Access</p>
+                </label>
+
+                <label class="plan">
+                    <input type="radio" name="plan" value="Standard - M100">
+                    <h3>Standard</h3>
+                    <h2>M100 <small>/ month</small></h2>
+                    <p>2 Devices</p>
+                    <p>Movie Access</p>
+                </label>
+
+                <label class="plan">
+                    <input type="radio" name="plan" value="Premium - M150">
+                    <h3>Premium</h3>
+                    <h2>M150 <small>/ month</small></h2>
+                    <p>4 Devices</p>
+                    <p>All Available Movies</p>
+                </label>
+
+            </div>
+
+            <h2>Payment Method</h2>
+
+            <label for="payment">Choose Payment Method</label>
+            <select id="payment" required>
+                <option value="">Select payment method</option>
+                <option value="Bank Card">Bank Card (Demo)</option>
+                <option value="Mobile Money">Mobile Money (Demo)</option>
+            </select>
+
+            <div id="cardDetails">
+                <h3>Card Details</h3>
+
+                <label>Cardholder Name</label>
+                <input type="text" placeholder="Enter cardholder name">
+
+                <label>Card Number</label>
+                <input type="text" placeholder="0000 0000 0000 0000"
+                       maxlength="19">
+
+                <div class="card-row">
+                    <div>
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5">
+                    </div>
+
+                    <div>
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" maxlength="4">
+                    </div>
+                </div>
+            </div>
+
+            <p class="warning">
+                DEMO ONLY: No real payment will be processed.
+                Do not enter real bank card details.
+            </p>
+            <br>
+            <button type="submit">Subscribe Now</button><br><br>
+            <button type="button"class="back"onclick="goback()">
+                  Back
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+    </main>
+
+    <script>
+        const payment = document.getElementById("payment");
+        const cardDetails = document.getElementById("cardDetails");
+        const form = document.getElementById("subscriptionForm");
+        const message = document.getElementById("message");
+
+        payment.addEventListener("change", function() {
+            cardDetails.style.display =
+                payment.value === "Bank Card" ? "block" : "none";
+        });
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const selectedPlan = document.querySelector(
+                'input[name="plan"]:checked'
+            );
+
+            if (!selectedPlan) {
+                message.textContent = "Please select a subscription plan.";
+                return;
+            }
+
+            message.textContent =
+                "Demo subscription successful! You selected " +
+                selectedPlan.value ;
+
+                window.location.href="movies.html"
+        });
+
+         function goback() {
+            window.location.href = "movies.html";
+        }
+    </script>
+
+</body>
+ <footer>
+        &copy; 2026 CINEMAXX. All Rights Reserved.
+    </footer>
+</html>

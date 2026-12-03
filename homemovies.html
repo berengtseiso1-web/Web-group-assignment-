@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Watch Movies</title>
+    <link rel="stylesheet" href="style.css">
+
+    <header>
+        <p class="h1">CINEMAXX</p>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="download.html">Download</a>
+        </nav>
+
+        <div class="search">
+            <input type="text" placeholder="Search movies...">
+            
+             <a href="index.html" class="watch-btn">
+            Logout
+        </a>
+        </div>
+    </header>
+
+</head>
+
+<body>
+    
+<section class="hero">
+
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="content">
+
+        <h1>Discover Your Next Movie</h1>
+
+        <p>
+            Enjoy amazing movies from around the world.Find your favourite movies and explore endless entertainment.
+        </p>
+
+        <a href="movies.html" class="watch-btn">
+            Watch Movies
+        </a>
+
+    </div>
+
+</section>
+    <main id="movies">
+
+        <h2>New Releases</h2>
+
+        <div class="movie-container">
+
+            <div class="movie">
+                <img src="f6.jpeg">
+                <h3>Sci-Fi Movies</h3>
+                <a href="https://www.youtube.com/results?search__query=Interstellar+full+movie+official"
+                   target="_blank">Watch on YouTube</a>
+            </div>
+
+            <div class="movie">
+                <img src="f7.jpeg">
+             <h3>Animetion Movies</h3>        
+                <a href="https://www.youtube.com/results?search__query=Toy+Story+5+full+movie+official"
+                   target="_blank">Watch on YouTube</a>
+            </div>
+
+            <div class="movie">
+                <img src="f8.jpeg">
+                <h3>Sci-Fi Movies</h3>
+                <a href="https://www.youtube.com/results?search__query=Dune+Part+Two+full+movie+official"
+                   target="_blank">Watch on YouTube</a>
+            </div>
+
+            <div class="movie">
+                <img src="f9.jpeg">
+                <h3>Action Movies</h3>
+                <a href="https://www.youtube.com/results?search__query=Avengers+Endgame+full+movie+official"
+                   target="_blank">Watch on YouTube</a>
+            </div>
+
+            <div class="movie">
+                <img src="f10.jpeg">
+                <h3>Adventure Movies</h3>
+                <a href="https://www.youtube.com/results?search_query=Project+Hail+Mary+full+movie+official"
+                   target="_blank">Watch on YouTube</a>
+            </div>
+
+        </div>
+    </main>
+
+<script>
+
+    let slides = document.querySelectorAll(".hero-slide");
+
+    let currentSlide = 0;
+
+    function changeSlide() {
+
+        slides[currentSlide].classList.remove("active");
+
+        currentSlide++;
+
+        if (currentSlide >= slides.length) {
+            currentSlide = 0;
+        }
+
+        slides[currentSlide].classList.add("active");
+
+    }
+
+    setInterval(changeSlide,5000);
+
+</script>
+</body>
+
+    <footer>
+        &copy; 2026 CINEMAXX. All Rights Reserved.
+    </footer>
+</html>
